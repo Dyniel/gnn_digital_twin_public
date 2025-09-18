@@ -1,0 +1,44 @@
+# config/sweep_speed.yaml
+name: speed-baseline-pprel
+project: flowgat-velocity
+method: bayes
+
+metric:
+  name: val/pp_at_rel
+  goal: maximize
+
+parameters:
+  "model.hidden":
+    values: [96, 128, 160, 192]
+  "model.layers":
+    values: [4, 6, 8]
+  "model.heads":
+    values: [2, 4]
+  "model.dropout":
+    values: [0.0, 0.1]
+
+  "training.lr":
+    values: [0.001, 0.0005, 0.0003, 0.0001]
+  "training.weight_decay":
+    values: [0.0, 0.01]
+  "training.hv.rel_tol":
+    values: [0.05, 0.10, 0.20]
+
+  # wyłączamy VTU w sweepie (szybciej, bez crashy)
+  "training.export_every":
+    value: 0
+
+early_terminate:
+  type: hyperband
+  min_iter: 25
+  s: 3
+  eta: 3
+
+program: flowgat_velocity.train
+command:
+  - ${env}
+  - python
+  - -m
+  - ${program}
+  - --config
+  - config/train_velocity.yaml

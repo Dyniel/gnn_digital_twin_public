@@ -1,0 +1,55 @@
+data:
+  train_dir: ./data/train_npz_noisy
+  val_dir: ./data/val_npz_noisy
+  batch_size: 1
+  num_workers: 2
+
+model:
+  node_in: 3         # dopasuj do swoich danych
+  edge_in: 4         # 0 jeśli brak edge_attr
+  hidden: 128
+  heads: 4
+  layers: 10
+  dropout: 0.1
+  attn_bias_beta: 1.0
+
+training:
+  epochs: 500
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  amp: false
+  grad_clip: 5.0
+  seed: 1337
+
+scheduler:
+  warmup_epochs: 5
+  min_lr: 1.0e-5
+
+loss:
+  delta: 1.0   # Huber delta
+
+weights:
+  mode: power     # power | quantile
+  u_char: 1.0     # charakterystyczna prędkość (skalowanie wag)
+  p: 3.0          # potęgowanie (agresywność HE)
+  w_cap: 50.0     # maksymalny limit wagi
+  he_quantile: 0.9
+  w_he: 15.0      # waga w trybie 'quantile'
+
+metrics:
+  rel_tol: 0.10   # 10% dla PP@rel
+
+logging:
+  use_wandb: false
+  project: flowgat-velocity
+  run_name: he-weighting
+  output_dir: outputs
+  vtu_export_every: 10
+
+physics:
+  monitor_divergence: true
+  tau_abs_nd: 0.001
+  use_baseline_true: true
+  log_histogram: true
+  use_inv_r_weight: true
+  k_div: null

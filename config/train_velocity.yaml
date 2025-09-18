@@ -1,0 +1,51 @@
+logging:
+  project: flowgat-velocity
+  run_name: hv-master
+  wandb_dir: ./wandb_logs
+
+data:
+  u_char: 1.0
+  train_dir: data/gold_walls_train_ns_20250907_1454
+  val_dir: data/ultimate_train
+
+model:
+  node_in: null      # autodetekcja z danych
+  edge_in: null      # autodetekcja z danych
+  hidden: 128
+  heads: 4
+  layers: 8
+  dropout: 0.0
+  attn_bias_beta: 1.5
+  out: 3
+
+training:
+  epochs: 2000
+  batch_size: 1
+  num_workers: 2
+  amp: true
+  fsdp: false
+  lr: 3.0e-4
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  export_every: 20
+  cosine_t_max: 2000
+  hv:
+    p: 2.0
+    min_weight: 0.01
+    max_weight: 50.0
+    he_percentile: 0.8
+    rel_tol: 0.1
+    near_wall_boost: 1.4
+
+physics:
+  monitor_divergence: true
+  tau_abs_nd: 0.001
+  use_baseline_true: true
+  log_histogram: true
+  use_inv_r_weight: true
+  ns:
+    use_div: true
+    lambda_div: 0.3
+    warmup_epochs: 50
+    reg_eps: 1.0e-8
+    near_wall_factor: 1.2
